@@ -1,0 +1,23 @@
+{
+  "food": ["groceries", "vegetables", "fruits", "dairy", "meat and fish", "restaurant", "street food", "snacks", "online delivery", "coffee and tea", "bakery", "sweets", "beverages"],
+  "transport": ["fuel", "taxi", "auto rickshaw", "bike taxi", "bus", "metro", "local train", "parking", "toll", "vehicle service", "vehicle insurance", "vehicle emi", "car wash", "fines"],
+  "shopping": ["clothes", "footwear", "accessories", "electronics", "mobile accessories", "home decor", "kitchenware", "furniture", "appliances", "online shopping", "jewellery", "toys"],
+  "personal care": ["salon", "spa", "cosmetics", "skincare", "toiletries", "grooming"],
+  "bills": ["electricity", "water", "piped gas", "lpg cylinder", "internet", "mobile recharge", "dth", "landline", "society maintenance"],
+  "subscriptions": ["ott streaming", "music", "cloud storage", "software", "news and magazines", "memberships"],
+  "housing": ["rent", "security deposit", "home loan emi", "property tax", "repairs", "plumbing", "electrical work", "painting", "pest control", "cleaning"],
+  "household": ["maid", "cook", "laundry", "dry cleaning", "cleaning supplies", "water cans", "newspaper"],
+  "health": ["doctor consultation", "medicines", "lab tests", "hospital", "dental", "eye care", "health insurance", "therapy", "supplements"],
+  "fitness": ["gym", "yoga", "sports", "sports equipment", "swimming", "fitness apps"],
+  "entertainment": ["movies", "concerts", "events", "gaming", "amusement parks", "hobbies", "books for leisure", "parties"],
+  "education": ["school fees", "college fees", "tuition", "online courses", "books", "stationery", "exam fees", "certifications", "workshops"],
+  "travel": ["flights", "trains", "bus tickets", "cab rental", "hotels", "homestay", "food on trip", "sightseeing", "visa and passport", "travel insurance", "souvenirs"],
+  "family": ["kids school", "kids activities", "baby care", "elder care", "pocket money", "family support"],
+  "pets": ["pet food", "vet", "grooming", "pet supplies", "pet insurance"],
+  "gifts and donations": ["birthday gifts", "wedding gifts", "festival gifts", "charity", "religious offerings", "crowdfunding"],
+  "festivals": ["decorations", "puja items", "sweets", "new clothes", "firecrackers"],
+  "finance": ["loan emi", "credit card bill", "credit card interest", "bank charges", "late fees", "life insurance", "investments", "savings deposit", "taxes"],
+  "work": ["office supplies", "co-working", "business travel", "client meetings", "professional fees", "software tools"],
+  "tech": ["phone purchase", "laptop", "gadgets", "repairs", "apps", "domains and hosting"],
+  "other": ["cash withdrawal", "lost money", "fees and charges", "miscellaneous"]
+}
