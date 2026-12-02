@@ -434,5 +434,5 @@ def get_categories() -> dict[str, list[str]]:
 init_db()  # runs on import too, so `fastmcp dev` / `fastmcp run` also get tables
 
 if __name__ == "__main__":
-    mcp.run(transport="http", host="0.0.0.0", port=8080)
+    mcp.run(transport="http", host="0.0.0.0", port=8000)
 
