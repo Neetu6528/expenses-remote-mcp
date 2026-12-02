@@ -16,7 +16,10 @@ Python, so there's nothing extra to install.
 """
 
 import json
+import os
+import shutil
 import sqlite3
+import tempfile
 from contextlib import contextmanager
 from datetime import date
 from pathlib import Path
@@ -32,9 +35,35 @@ from pydantic import Field
 # The name shows up in the AI client's list of connected servers.
 mcp = FastMCP("Expense Tracker")
 
-# Store the DB next to this file, so it doesn't depend on which folder
-# the server is started from.
-DB_PATH = Path(__file__).parent / "expenses.db"
+def choose_db_path() -> Path:
+    """Pick where expenses.db lives.
+
+    1. EXPENSE_DB_PATH env var, if set (full path to the .db file).
+    2. Next to this file, if that folder is writable (your laptop).
+    3. Otherwise the system temp folder. On FastMCP Cloud the code folder is
+       READ-ONLY, so writing there fails with "attempt to write a readonly
+       database". The bundled expenses.db is copied over once as a starting point.
+
+    Note: on the cloud, the temp folder is wiped on every redeploy/restart, so
+    data there is NOT permanent. For permanent storage use an external database.
+    """
+    if os.environ.get("EXPENSE_DB_PATH"):
+        return Path(os.environ["EXPENSE_DB_PATH"])
+
+    bundled = Path(__file__).parent / "expenses.db"
+    folder_writable = os.access(bundled.parent, os.W_OK)
+    file_writable = not bundled.exists() or os.access(bundled, os.W_OK)
+    if folder_writable and file_writable:
+        return bundled
+
+    writable = Path(tempfile.gettempdir()) / "expenses.db"
+    if bundled.exists() and not writable.exists():
+        # copyfile copies only the contents, not the read-only permission bits
+        shutil.copyfile(bundled, writable)
+    return writable
+
+
+DB_PATH = choose_db_path()
 
 # Categories and their subcategories live in categories.json, so you can
 # add/rename them without touching code. The file is re-read on every call,
